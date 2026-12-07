@@ -114,6 +114,12 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
+  <script>
+    // On refresh, forget the "#section" in the address so the browser only restores
+    // the previous scroll position (otherwise a refresh at the top jumps to that section).
+    var nav = performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+  </script>
 </head>
 <body>
 
