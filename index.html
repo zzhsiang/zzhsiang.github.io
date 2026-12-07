@@ -83,12 +83,22 @@
     }
     .pub-links a:hover { background: var(--accent); color: #ffffff; }
 
+    /* ----- About: photo beside the text ----- */
+    .about { display: flex; flex-direction: row-reverse; gap: 32px; align-items: flex-start; }
+    .about p { margin: 0; flex: 1; }
+    .about img {
+      width: 200px; height: auto; flex-shrink: 0;
+      border-radius: 10px; border: 1px solid var(--line);
+    }
+
     footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
 
     @media (max-width: 520px) {
       nav ul { gap: 12px; font-size: 0.9rem; }
       nav .home { font-size: 0.95rem; }
       header { padding-top: 64px; }
+      .about { flex-direction: column; gap: 20px; }
+      .about img { width: 160px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -116,15 +126,18 @@
     <!-- ===== About me ===== -->
     <section id="about">
       <h2>About me</h2>
-      <p>
+      <div class="about">
+        <!-- Photo: put profile.jpg in the same folder as this file -->
+        <img src="profile.jpg" alt="Portrait of Tzu-Hsiang (Jimmy) Huang" width="640" height="800">
+        <p>
         I'm Tzu-Hsiang Huang (or Jimmy).
         I'm a second-year Ph.D. student in Computer Science at the University of Illinois Urbana-Champaign (UIUC),
         advised by Prof. <a href="https://dakshitakhurana.com">Dakshita Khurana</a>.
         My research interests lie in quantum cryptography and quantum complexity theory.
         I was a research assistant at IIS, Academia Sinica, Taiwan, where I was advised by Prof. <a href="https://homepage.iis.sinica.edu.tw/~kmchung/">Kai-Min Chung</a>.
         Previously, I received my B.S. in Computer Science from National Taiwan University.
-       
-      </p>
+        </p>
+      </div>
     </section>
 
     <!-- ===== Publications: copy a <li class="pub"> block for each paper ===== -->
